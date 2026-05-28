@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "server": "json-server db.json --port 3000",
-    "dev:all": "concurrently \"pnpm dev\" \"pnpm server\"",
+    "server": "npx json-server db.json --port 3000",
+    "dev:all": "concurrently -n fe,api -c blue,green \"pnpm dev\" \"npx json-server db.json --port 3000\"",
     "build": "tsc -b && vite build",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
