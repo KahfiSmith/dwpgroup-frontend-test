@@ -1,10 +1,11 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "@/app/App";
-import "@/index.css";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { CssBaseline } from '@mui/material'
+import App from './App'
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <CssBaseline />
     <App />
-  </React.StrictMode>,
-);
+  </StrictMode>,
+)
