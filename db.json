@@ -1,0 +1,109 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@demo.com",
+      "password": "admin123",
+      "name": "Administrator"
+    }
+  ],
+  "customers": [
+    {
+      "id": "1",
+      "name": "Budi Santoso",
+      "email": "budi@email.com",
+      "phone": "081234567890"
+    },
+    {
+      "id": "2",
+      "name": "Siti Rahayu",
+      "email": "siti@email.com",
+      "phone": "082345678901"
+    },
+    {
+      "id": "3",
+      "name": "Andi Wijaya",
+      "email": "andi@email.com",
+      "phone": "083456789012"
+    },
+    {
+      "name": "sugi",
+      "email": "sugi@gmail.com",
+      "phone": "081268676644",
+      "id": "Znjep382qgY"
+    }
+  ],
+  "packages": [
+    {
+      "id": "1",
+      "name": "Paket Hemat 1GB",
+      "quota": "1GB",
+      "duration": "30 hari",
+      "price": 25000
+    },
+    {
+      "id": "2",
+      "name": "Paket Regular 5GB",
+      "quota": "5GB",
+      "duration": "30 hari",
+      "price": 50000
+    },
+    {
+      "id": "3",
+      "name": "Paket Super 10GB",
+      "quota": "10GB",
+      "duration": "30 hari",
+      "price": 85000
+    },
+    {
+      "id": "4",
+      "name": "Paket Unlimited",
+      "quota": "Unlimited",
+      "duration": "30 hari",
+      "price": 150000
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "customerId": 1,
+      "customerName": "Budi Santoso",
+      "packageId": 2,
+      "packageName": "Paket Regular 5GB",
+      "price": 50000,
+      "date": "2026-05-20T10:00:00Z",
+      "status": "success"
+    },
+    {
+      "id": "2",
+      "customerId": 2,
+      "packageId": 4,
+      "customerName": "Siti Rahayu",
+      "packageName": "Paket Unlimited",
+      "price": 150000,
+      "date": "2026-05-21T14:30:00Z",
+      "status": "success"
+    },
+    {
+      "id": "3",
+      "customerId": 3,
+      "packageId": 1,
+      "customerName": "Andi Wijaya",
+      "packageName": "Paket Hemat 1GB",
+      "price": 25000,
+      "date": "2026-05-22T09:15:00Z",
+      "status": "success"
+    },
+    {
+      "customerId": "1",
+      "customerName": "Budi Santoso",
+      "packageId": "2",
+      "packageName": "Paket Regular 5GB",
+      "price": 50000,
+      "date": "2026-05-28T03:30:17.789Z",
+      "status": "success",
+      "id": "dUpo6a0JzQ4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

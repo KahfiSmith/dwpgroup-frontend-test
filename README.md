@@ -1,229 +1,105 @@
-# Reactjs Boilerplate
+# Internet Package E-Commerce Prototype
 
-Lean frontend boilerplate for building React applications with Vite, TypeScript, Tailwind CSS v4, React Router v7, TanStack Query, React Hook Form, Zod, Axios, Framer Motion, and a shadcn-style UI layer.
-
-## Overview
-
-This repository is intended as a pragmatic starting point for frontend projects that need:
-
-- a clear app shell and routing boundary
-- reusable UI primitives
-- a centralized API layer
-- typed server-state handling
-- form and validation defaults
-- a build pipeline that stays small and predictable
-
-Current runtime behavior:
-
-- bootstrap starts in `src/main.tsx`
-- the app shell lives in `src/app/App.tsx`
-- routes are declared in `src/app/routes.tsx`
-- `BrowserRouter` + `Routes` is the active routing strategy
-- TanStack Query is provided from `src/app/providers.tsx`
-- loading and error boundaries are already wired
+Prototype web e-commerce pembelian paket data internet menggunakan React JS, MUI, dan json-server.
 
 ## Tech Stack
 
-### Core
+- React 19 + TypeScript + Vite
+- MUI (Material UI) - UI component library
+- react-router-dom - routing
+- Axios - HTTP client
+- json-server - mock REST API backend
 
-- React 19
-- TypeScript with `strict` mode
-- Vite 7
+## Cara Menjalankan
 
-### Routing and State
-
-- `react-router-dom` 7
-- `@tanstack/react-query` 5
-- `axios`
-
-### Forms and Validation
-
-- `react-hook-form`
-- `zod`
-- `@hookform/resolvers`
-
-### Styling and UI
-
-- Tailwind CSS v4
-- CSS variables in `src/index.css`
-- shadcn-style component structure in `src/components/ui`
-- `class-variance-authority`
-- `clsx`
-- `tailwind-merge`
-- `lucide-react`
-- `framer-motion`
-
-### Tooling
-
-- ESLint
-- TypeScript compiler (`tsc`)
-
-## Features
-
-- App shell with providers and error boundary pre-wired
-- Route registration isolated in `src/app/routes.tsx`
-- Lazy-loaded pages with `Suspense` fallback
-- Centralized API client with normalized error handling
-- TanStack Query integration pattern through `src/hooks/*`
-- Reusable UI primitives and utility-first styling setup
-- React Hook Form + Zod defaults for forms
-- Import alias support via `@/*`
-- Example landing page and starter API/query hook flow
-
-## Installation
-
-### Prerequisites
-
-- Node.js LTS
-- `pnpm`
-
-### Setup
+### 1. Install dependencies
 
 ```bash
 pnpm install
 ```
 
-## Usage Guide
-
-### Start the development server
+### 2. Jalankan frontend + backend bersamaan
 
 ```bash
+pnpm dev:all
+```
+
+Atau jalankan terpisah:
+
+```bash
+# Terminal 1 - Backend (json-server port 3000)
+pnpm server
+
+# Terminal 2 - Frontend (Vite port 5173)
 pnpm dev
 ```
 
-Vite will start the local dev server with HMR enabled.
+### 3. Buka browser
 
-### Build for production
-
-```bash
-pnpm build
+```
+http://localhost:5173
 ```
 
-This runs:
+### 4. Login
 
-```bash
-tsc -b && vite build
+```
+Email: admin@demo.com
+Password: admin123
 ```
 
-### Preview the production build
+## Features
 
-```bash
-pnpm preview
-```
-
-## Quality Checks
-
-Run these before handing off code changes:
-
-```bash
-pnpm lint
-pnpm type-check
-pnpm build
-```
-
-Notes:
-
-- there is currently no `pnpm test` script
-- a test scaffold exists at `test/setup.ts`
-
-## Environment Variables
-
-The API client supports:
-
-```bash
-VITE_API_BASE_URL=
-```
-
-If `VITE_API_BASE_URL` is not set, requests fall back to `window.location.origin`.
+- **Login** - Autentikasi sederhana via json-server
+- **Customer Management** - CRUD (Create, Read, Update, Delete) customer
+- **Transaction** - Pembelian paket data per customer, history transaksi
 
 ## Project Structure
 
-```text
-.
-├─ docs/
-├─ public/
-│  ├─ fonts/
-│  ├─ icons/
-│  └─ images/
-├─ src/
-│  ├─ app/
-│  │  ├─ App.tsx
-│  │  ├─ error-boundary.tsx
-│  │  ├─ providers.tsx
-│  │  ├─ query-client.ts
-│  │  └─ routes.tsx
-│  ├─ components/
-│  │  ├─ features/
-│  │  └─ ui/
-│  ├─ hooks/
-│  ├─ lib/
-│  │  ├─ api/
-│  │  └─ utils/
-│  ├─ pages/
-│  ├─ types/
-│  ├─ index.css
-│  └─ main.tsx
-├─ test/
-│  └─ setup.ts
-├─ components.json
-├─ eslint.config.js
-├─ package.json
-├─ tsconfig.json
-└─ vite.config.ts
+```
+src/
+├── components/        # Reusable components
+│   └── Layout.tsx     # Dashboard layout (sidebar + appbar)
+├── hooks/             # Custom hooks
+│   └── useAuth.ts     # Auth state management
+├── pages/             # Route-level pages
+│   ├── Login.tsx      # Login page
+│   ├── Customers.tsx  # Customer CRUD
+│   └── Transactions.tsx # Purchase & history
+├── services/          # API service layer
+│   ├── api.ts         # Axios instance
+│   ├── authService.ts
+│   ├── customerService.ts
+│   ├── packageService.ts
+│   └── transactionService.ts
+├── types/             # TypeScript interfaces
+│   └── index.ts
+├── App.tsx            # Router & app shell
+└── main.tsx           # Entry point
 ```
 
-## Architecture Notes
+## API Endpoints (json-server)
 
-- `src/app/*`: app shell, providers, query client, error boundary, route registration
-- `src/pages/*`: route-level composition
-- `src/components/features/*`: feature-level UI composition
-- `src/components/ui/*`: reusable presentational primitives
-- `src/hooks/*`: reusable hooks, including query hooks
-- `src/lib/api/*`: endpoints, HTTP client, request helpers
-- `src/lib/utils/*`: low-level shared utilities such as `cn()`
-- `src/types/*`: shared contracts reused across layers
+Base URL: `http://localhost:3000`
 
-Preferred dependency direction:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /users?email=&password= | Login |
+| GET | /customers | List customers |
+| POST | /customers | Add customer |
+| PUT | /customers/:id | Update customer |
+| DELETE | /customers/:id | Delete customer |
+| GET | /packages | List data packages |
+| GET | /transactions | List transactions |
+| POST | /transactions | Create transaction |
+| DELETE | /transactions/:id | Delete transaction |
 
-`app -> pages -> components/features -> hooks -> lib -> types`
+## Scripts
 
-## Current Routes
-
-- `/` -> `src/pages/index.tsx`
-- `*` -> `src/pages/not-found.tsx`
-
-Shell fallbacks:
-
-- loading -> `src/pages/loading.tsx`
-- render error -> `src/pages/error.tsx`
-
-## API Pattern
-
-Recommended data flow:
-
-1. Define endpoints in `src/lib/api/endpoints.ts`
-2. Add request functions in `src/lib/api/queries.ts`
-3. Wrap requests in `src/hooks/*` with TanStack Query
-4. Consume hooks inside feature components or pages
-
-`axios` is installed in the repository, but the current low-level HTTP client in `src/lib/api/client.ts` still wraps `fetch`. Keep domain requests flowing through that shared API layer until the transport is intentionally migrated.
-
-## Documentation Map
-
-Project-level documentation:
-
-- `docs/rules.md`
-- `docs/workflow.md`
-- `docs/architecture.md`
-- `docs/coding-standards.md`
-- `docs/patterns.md`
-- `docs/api.md`
-
-If documentation conflicts with runtime, follow `src/main.tsx`, `src/app/App.tsx`, and `src/app/routes.tsx`.
-
-## Contributing Notes
-
-- Keep route declarations in `src/app/routes.tsx`
-- Reuse `src/components/ui/*` before creating new primitives
-- Do not call raw `fetch` or `axios` from pages or feature components for domain data
-- Use `.gitkeep` for placeholder directories instead of empty `.ts` or `.tsx` files
+```bash
+pnpm dev        # Start frontend dev server
+pnpm server     # Start json-server
+pnpm dev:all    # Start both concurrently
+pnpm build      # Production build
+pnpm lint       # ESLint check
+pnpm type-check # TypeScript check
+```
